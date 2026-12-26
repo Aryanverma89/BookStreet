@@ -1,5 +1,5 @@
-from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
+from flask_sqlalchemy import SQLAlchemy
 
 
 # ============================================
@@ -94,13 +94,20 @@ class Book(db.Model):
         nullable=False
     )
 
+    status = db.Column(
+        db.String(20),
+        nullable=False,
+        default="Available"
+    )
+
     description = db.Column(
         db.Text
     )
 
     image = db.Column(
         db.String(255),
-        default="default.jpg"
+        nullable=True,
+        default=None
     )
 
     seller_id = db.Column(
@@ -113,7 +120,8 @@ class Book(db.Model):
         db.DateTime,
         default=datetime.utcnow
     )
-    
+
+
 # ============================================
 # Cart Table
 # ============================================
@@ -160,3 +168,107 @@ class Cart(db.Model):
             lazy=True
         )
     )
+
+
+# ============================================
+# Order & OrderItem Tables
+# ============================================
+
+class Order(db.Model):
+
+    __tablename__ = "orders"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    buyer_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    total_amount = db.Column(
+        db.Float,
+        nullable=False
+    )
+
+    shipping_address = db.Column(
+        db.Text,
+        nullable=False
+    )
+
+    contact_phone = db.Column(
+        db.String(20),
+        nullable=False
+    )
+
+    status = db.Column(
+        db.String(30),
+        nullable=False,
+        default="Placed"
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow
+    )
+
+    buyer = db.relationship(
+        "User",
+        backref=db.backref("orders", lazy=True)
+    )
+
+    items = db.relationship(
+        "OrderItem",
+        backref="order",
+        lazy=True,
+        cascade="all, delete-orphan"
+    )
+
+
+class OrderItem(db.Model):
+
+    __tablename__ = "order_items"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    order_id = db.Column(
+        db.Integer,
+        db.ForeignKey("orders.id"),
+        nullable=False
+    )
+
+    book_id = db.Column(
+        db.Integer,
+        db.ForeignKey("books.id", ondelete="SET NULL"),
+        nullable=True
+    )
+
+    seller_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    title = db.Column(
+        db.String(200),
+        nullable=False
+    )
+
+    author = db.Column(
+        db.String(150),
+        nullable=False
+    )
+
+    price = db.Column(
+        db.Float,
+        nullable=False
+    )
+
+    book = db.relationship("Book")
+    seller = db.relationship("User")

@@ -2629,3 +2629,122 @@ body.register-page .auth-card button {
         max-width: 100% !important;
     }
 }
+
+/* =====================================================
+   ACCESSIBILITY, FORM VALIDATION & NATIVE DIALOGS
+===================================================== */
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+:where(a:any-link, button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--primary) !important;
+    outline-offset: 2px !important;
+}
+
+.field-hint {
+    display: block;
+    color: #5f6368;
+    font-size: 0.85rem;
+    margin-bottom: 0.35rem;
+}
+
+.error-msg {
+    display: none;
+    color: #b91c1c;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-top: 0.35rem;
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+    border-color: #d93025 !important;
+    background-color: #fef2f2 !important;
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg,
+.field:has(:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback)) > .error-msg {
+    display: block;
+}
+
+:is(input, select, textarea):is(:user-valid, .user-valid-fallback) {
+    border-color: #188038;
+}
+
+.password-field-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 0.35rem;
+}
+
+.password-toggle-btn {
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 4px 12px;
+    min-height: 32px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: auto !important;
+    height: auto !important;
+}
+
+.password-toggle-btn:hover {
+    background: #e0e7ff;
+}
+
+dialog.bs-dialog {
+    border: none;
+    border-radius: 18px;
+    padding: 24px 28px;
+    max-width: 440px;
+    width: calc(100% - 32px);
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
+    background: #ffffff;
+    color: #111827;
+    margin: auto;
+}
+
+dialog.bs-dialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog.bs-dialog::backdrop {
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+dialog.bs-dialog h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+    color: #111827;
+}
+
+dialog.bs-dialog p {
+    color: #4b5563;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+}
+
+.bs-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}

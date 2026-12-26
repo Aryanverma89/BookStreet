@@ -2,229 +2,122 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
     <title>Login | BookStreet</title>
 
-
-    <!-- Google Font -->
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
-
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
-
-    <!-- Bootstrap -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-        rel="stylesheet">
-
-
-    <!-- Custom CSS -->
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/style.css') }}">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-
 
 <body>
 
-
-<!-- =====================================================
-     NAVBAR
-===================================================== -->
-
-<nav class="navbar">
-
+<nav class="navbar" aria-label="Primary">
     <div class="container">
-
-        <a
-            class="navbar-brand"
-            href="/">
-
-            📚 BookStreet
-
-        </a>
-
-
-        <a
-            href="/"
-            class="btn btn-outline-primary">
-
-            ← Home
-
-        </a>
-
+        <a class="navbar-brand" href="/">📚 BookStreet</a>
+        <a href="/" class="btn btn-outline-primary">← Home</a>
     </div>
-
 </nav>
 
+<main>
+    <section class="auth-page">
+        <div class="container auth-container">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-5">
+                    <div class="card auth-card">
+                        <div class="card-body p-4 p-md-5">
 
-
-<!-- =====================================================
-     LOGIN
-===================================================== -->
-
-<section class="auth-page">
-
-    <div class="container auth-container">
-
-        <div class="row justify-content-center">
-
-            <div class="col-md-6 col-lg-5">
-
-                <div class="card auth-card">
-
-                    <div class="card-body p-4 p-md-5">
-
-
-                        <!-- ICON -->
-
-                        <div class="text-center mb-4">
-
-                            <div class="auth-icon">
-
-                                📚
-
+                            <div class="text-center mb-4">
+                                <div class="auth-icon" aria-hidden="true">📚</div>
+                                <h1 class="fw-bold mt-2 h2">Welcome Back</h1>
+                                <p class="text-muted mb-0">Login to continue to BookStreet</p>
                             </div>
 
+                            {% if error %}
+                                <div class="alert alert-danger" role="alert">
+                                    ❌ {{ error }}
+                                </div>
+                            {% endif %}
 
-                            <h2 class="fw-bold mt-2">
+                            <form action="/login" method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
-                                Welcome Back
+                                <div class="mb-3 field">
+                                    <label for="email" class="form-label fw-semibold">
+                                        Email Address <span aria-hidden="true">*</span>
+                                    </label>
+                                    <span id="email-hint" class="field-hint">Format: you@example.com</span>
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        class="form-control"
+                                        placeholder="Enter your email"
+                                        value="{{ email or '' }}"
+                                        autocomplete="username"
+                                        autocorrect="off"
+                                        autocapitalize="none"
+                                        spellcheck="false"
+                                        enterkeyhint="next"
+                                        aria-describedby="email-hint"
+                                        data-error="email-error"
+                                        required>
+                                    <div id="email-error" class="error-msg">
+                                        <span role="img" aria-label="Error">❌</span> Enter a valid email address.
+                                    </div>
+                                </div>
 
-                            </h2>
+                                <div class="mb-3 field">
+                                    <div class="password-field-header">
+                                        <label for="password" class="form-label fw-semibold mb-0">
+                                            Password <span aria-hidden="true">*</span>
+                                        </label>
+                                        <button
+                                            type="button"
+                                            class="password-toggle-btn"
+                                            data-toggle-password="password"
+                                            aria-pressed="false"
+                                            aria-label="Show password">
+                                            Show
+                                        </button>
+                                    </div>
+                                    <input
+                                        type="password"
+                                        id="password"
+                                        name="password"
+                                        class="form-control"
+                                        placeholder="Enter your password"
+                                        autocomplete="current-password"
+                                        enterkeyhint="done"
+                                        data-error="password-error"
+                                        required>
+                                    <div id="password-error" class="error-msg">
+                                        <span role="img" aria-label="Error">❌</span> Please enter your password.
+                                    </div>
+                                </div>
 
+                                <button type="submit" class="btn btn-primary w-100 btn-lg mt-2">
+                                    Login →
+                                </button>
+                            </form>
 
-                            <p class="text-muted mb-0">
-
-                                Login to continue to BookStreet
-
-                            </p>
+                            <div class="text-center mt-4">
+                                <span class="text-muted">Don't have an account?</span>
+                                <a href="/register-page" class="fw-bold">Create Account</a>
+                            </div>
 
                         </div>
-
-
-
-                        <!-- =================================================
-                             LOGIN FORM
-                        ================================================= -->
-
-                        <form
-                            action="/login"
-                            method="POST">
-
-
-                            <!-- EMAIL -->
-
-                            <div class="mb-3">
-
-                                <label
-                                    for="email"
-                                    class="form-label fw-semibold">
-
-                                    Email Address
-
-                                </label>
-
-
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    class="form-control"
-                                    placeholder="Enter your email"
-                                    required>
-
-                            </div>
-
-
-
-                            <!-- PASSWORD -->
-
-                            <div class="mb-3">
-
-                                <label
-                                    for="password"
-                                    class="form-label fw-semibold">
-
-                                    Password
-
-                                </label>
-
-
-                                <input
-                                    type="password"
-                                    id="password"
-                                    name="password"
-                                    class="form-control"
-                                    placeholder="Enter your password"
-                                    required>
-
-                            </div>
-
-
-
-                            <!-- LOGIN BUTTON -->
-
-                            <button
-                                type="submit"
-                                class="btn btn-primary w-100 btn-lg mt-2">
-
-                                Login →
-
-                            </button>
-
-
-                        </form>
-
-
-
-                        <!-- REGISTER -->
-
-                        <div class="text-center mt-4">
-
-                            <span class="text-muted">
-
-                                Don't have an account?
-
-                            </span>
-
-
-                            <a
-                                href="/register-page"
-                                class="fw-bold">
-
-                                Create Account
-
-                            </a>
-
-                        </div>
-
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
+    </section>
+</main>
 
-    </div>
-
-</section>
-
-
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </body>
-
 </html>

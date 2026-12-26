@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | BookStreet</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg sticky-top" aria-label="Primary">
+    <div class="container">
+        <a class="navbar-brand" href="/dashboard">📚 BookStreet</a>
+        <div class="ms-auto d-flex align-items-center gap-2 flex-wrap">
+            <a href="/dashboard" class="nav-link">Dashboard</a>
+            <a href="/browse-books" class="nav-link">Browse Books</a>
+            <a href="/my-books" class="nav-link">My Books</a>
+            <a href="/cart" class="btn btn-success btn-sm">🛒 Cart ({{ cart_count }})</a>
+            <a href="/logout" class="btn btn-outline-danger btn-sm">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5">
+
+    <div class="mb-4">
+        <h1 class="fw-bold">📦 Orders &amp; Sales</h1>
+        <p class="text-muted">Track the books you purchased and orders received for your listings.</p>
+    </div>
+
+    <section class="mb-5">
+        <h2 class="h4 fw-bold mb-3">Your Purchases</h2>
+        {% if orders %}
+            <div class="row g-4">
+                {% for order in orders %}
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm rounded-4">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                    <div>
+                                        <span class="fw-bold">Order #{{ order.id }}</span>
+                                        <span class="text-muted small ms-2">
+                                            {{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                                        </span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="badge bg-success">{{ order.status }}</span>
+                                        <span class="fw-bold text-success">₹{{ "%.2f"|format(order.total_amount) }}</span>
+                                    </div>
+                                </div>
+
+                                <p class="small text-muted mb-3">
+                                    <strong>Delivery / Meetup:</strong> {{ order.shipping_address }} |
+                                    <strong>Phone:</strong> {{ order.contact_phone }}
+                                </p>
+
+                                <ul class="list-group list-group-flush">
+                                    {% for item in order.items %}
+                                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                            <div>
+                                                <strong>{{ item.title }}</strong>
+                                                <span class="text-muted">by {{ item.author }}</span>
+                                                {% if item.seller %}
+                                                    <div class="small text-muted">
+                                                        Seller: {{ item.seller.name }} ({{ item.seller.phone }})
+                                                    </div>
+                                                {% endif %}
+                                            </div>
+                                            <span class="fw-semibold">₹{{ "%.2f"|format(item.price) }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 text-center">
+                    <p class="text-muted mb-3">You haven't placed any orders yet.</p>
+                    <a href="/browse-books" class="btn btn-primary">Browse Books</a>
+                </div>
+            </div>
+        {% endif %}
+    </section>
+
+    <section>
+        <h2 class="h4 fw-bold mb-3">Incoming Sales (Books Sold)</h2>
+        {% if sold_items %}
+            <div class="table-responsive bg-white rounded-4 shadow-sm p-3">
+                <table class="table align-middle mb-0">
+                    <caption class="visually-hidden">Incoming sales from buyers</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Order</th>
+                            <th scope="col">Book</th>
+                            <th scope="col">Buyer</th>
+                            <th scope="col">Buyer Phone</th>
+                            <th scope="col">Address</th>
+                            <th scope="col">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in sold_items %}
+                            <tr>
+                                <td>#{{ item.order.id }}</td>
+                                <td>{{ item.title }}</td>
+                                <td>{{ item.order.buyer.name if item.order.buyer else 'Buyer' }}</td>
+                                <td>{{ item.order.contact_phone }}</td>
+                                <td>{{ item.order.shipping_address }}</td>
+                                <td class="fw-semibold text-success">₹{{ "%.2f"|format(item.price) }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 text-center text-muted">
+                    No sold items yet.
+                </div>
+            </div>
+        {% endif %}
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

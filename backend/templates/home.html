@@ -90,28 +90,20 @@
 
 
                 <li class="nav-item">
-
-                    <a class="nav-link"
-                       href="/browse-books">
-
-                        Browse Books
-
-                    </a>
-
+                    <a class="nav-link" href="/browse-books">Browse Books</a>
                 </li>
-
 
                 <li class="nav-item">
-
-                    <a class="nav-link"
-                       href="/logout">
-
-                        Logout
-
-                    </a>
-
+                    <a class="nav-link" href="/orders">Orders</a>
                 </li>
-               
+
+                <li class="nav-item ms-lg-2">
+                    <a class="btn btn-success btn-sm" href="/cart">🛒 Cart ({{ cart_count }})</a>
+                </li>
+
+                <li class="nav-item ms-lg-2">
+                    <a class="btn btn-outline-danger btn-sm" href="/logout">Logout</a>
+                </li>
 
             </ul>
 
@@ -121,7 +113,7 @@
 
 </nav>
 
-
+<main>
 <!-- =====================================================
      HERO
 ===================================================== -->
@@ -159,14 +151,20 @@
 
 
             <!-- Search -->
-
+            <search>
             <form class="hero-search"
                   action="/browse-books"
                   method="GET">
 
+                <label for="home-search-input" class="visually-hidden">Search books</label>
                 <input
-                    type="text"
+                    id="home-search-input"
+                    type="search"
                     name="search"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="search"
                     placeholder="Search by title, author or category...">
 
                 <button type="submit">
@@ -176,6 +174,7 @@
                 </button>
 
             </form>
+            </search>
 
 
             <!-- Buttons -->
@@ -190,7 +189,7 @@
                 </a>
 
 
-                <a href="/register-page"
+                <a href="/sell-book"
                    class="btn btn-light btn-lg">
 
                     Sell a Book
@@ -839,10 +838,10 @@
             </a>
 
 
-            <a href="/register-page"
+            <a href="/sell-book"
                class="btn btn-outline-light btn-lg">
 
-                Create Account
+                Sell a Book
 
             </a>
 
@@ -851,6 +850,7 @@
     </div>
 
 </section>
+</main>
 
 
 <!-- =====================================================
@@ -890,6 +890,7 @@
 <!-- Bootstrap JS -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
 
 </body>
 

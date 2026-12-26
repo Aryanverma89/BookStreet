@@ -2,34 +2,15 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
     <title>Register | BookStreet</title>
 
-    <!-- Bootstrap -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-        rel="stylesheet">
-
-    <!-- Existing CSS -->
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/style.css') }}">
-
-    <!-- =====================================================
-         REGISTER PAGE ONLY CSS
-    ====================================================== -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
     <style>
-
-        /* ================================================
-           RESET
-        ================================================= */
-
         html,
         body {
             margin: 0 !important;
@@ -38,710 +19,373 @@
             min-height: 100% !important;
         }
 
-
-        /* ================================================
-           PAGE
-        ================================================= */
-
         .bookstreet-register-page {
-
             width: 100vw !important;
             min-height: 100vh !important;
-
             margin: 0 !important;
             padding: 0 !important;
-
             background-image:
-                linear-gradient(
-                    rgba(0, 0, 0, 0.48),
-                    rgba(0, 0, 0, 0.48)
-                ),
+                linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)),
                 url("{{ url_for('static', filename='images/auth-books.jpg') }}") !important;
-
             background-size: cover !important;
             background-position: center !important;
             background-repeat: no-repeat !important;
             background-attachment: fixed !important;
-
             overflow-x: hidden !important;
         }
 
-
-        /* ================================================
-           NAVBAR
-        ================================================= */
-
         .bookstreet-register-page .register-navbar {
-
             width: 100% !important;
             max-width: none !important;
-
             height: 64px !important;
-
             margin: 0 !important;
             padding: 0 30px !important;
-
             background: #ffffff !important;
-
             display: flex !important;
             align-items: center !important;
-
             box-sizing: border-box !important;
-
             position: relative !important;
-            left: 0 !important;
-            right: 0 !important;
-
             z-index: 10 !important;
         }
 
-
         .bookstreet-register-page .register-navbar-inner {
-
             width: 100% !important;
             max-width: 1400px !important;
-
             margin: 0 auto !important;
-
             display: flex !important;
             align-items: center !important;
             justify-content: space-between !important;
         }
 
-
-        /* Brand */
-
         .bookstreet-register-page .register-brand {
-
             color: #111827 !important;
-
             text-decoration: none !important;
-
             font-size: 18px !important;
             font-weight: 700 !important;
-
             white-space: nowrap !important;
         }
 
-
-        /* Home button */
-
         .bookstreet-register-page .register-home {
-
             color: #111827 !important;
-
             background: #ffffff !important;
-
             border: 1px solid #dee2e6 !important;
-
             border-radius: 8px !important;
-
             padding: 8px 16px !important;
-
             text-decoration: none !important;
-
             font-size: 14px !important;
             font-weight: 600 !important;
         }
 
-
         .bookstreet-register-page .register-home:hover {
-
             background: #f8f9fa !important;
         }
 
-
-        /* ================================================
-           MAIN AREA
-        ================================================= */
-
         .bookstreet-register-page .register-main {
-
             width: 100% !important;
             min-height: calc(100vh - 64px) !important;
-
             margin: 0 !important;
             padding: 45px 20px !important;
-
             display: flex !important;
             justify-content: center !important;
             align-items: center !important;
-
             box-sizing: border-box !important;
         }
-
-
-        /* ================================================
-           REGISTER CARD
-        ================================================= */
 
         .bookstreet-register-page .register-card {
-
             width: 100% !important;
             max-width: 500px !important;
-
             margin: 0 auto !important;
             padding: 35px 38px !important;
-
             background: rgba(255, 255, 255, 0.97) !important;
-
             border-radius: 18px !important;
-
             border: none !important;
-
-            box-shadow:
-                0 20px 55px rgba(0, 0, 0, 0.35) !important;
-
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35) !important;
             box-sizing: border-box !important;
         }
 
-
-        /* ================================================
-           ICON
-        ================================================= */
-
         .bookstreet-register-page .register-icon {
-
             width: 55px !important;
             height: 55px !important;
-
             margin: 0 auto 14px auto !important;
-
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
-
             background: #eef2ff !important;
-
             border-radius: 14px !important;
-
             font-size: 27px !important;
         }
 
-
-        /* ================================================
-           HEADING
-        ================================================= */
-
         .bookstreet-register-page .register-title {
-
             margin: 0 !important;
-
             text-align: center !important;
-
             font-size: 28px !important;
             font-weight: 700 !important;
-
             color: #111827 !important;
         }
 
-
         .bookstreet-register-page .register-subtitle {
-
             margin: 8px 0 25px 0 !important;
-
             text-align: center !important;
-
             font-size: 14px !important;
-
             color: #6b7280 !important;
         }
 
-
-        /* ================================================
-           FORM
-        ================================================= */
-
         .bookstreet-register-page .register-form-group {
-
             margin-bottom: 17px !important;
         }
 
-
         .bookstreet-register-page .register-label {
-
             display: block !important;
-
-            margin-bottom: 7px !important;
-
+            margin-bottom: 4px !important;
             font-size: 13px !important;
-
             font-weight: 600 !important;
-
             color: #1f2937 !important;
         }
 
-
         .bookstreet-register-page .register-input {
-
             display: block !important;
-
             width: 100% !important;
             height: 50px !important;
-
             padding: 10px 13px !important;
-
             border: 1px solid #d1d5db !important;
-
             border-radius: 8px !important;
-
             background: #ffffff !important;
-
             color: #111827 !important;
-
-            font-size: 14px !important;
-
-            outline: none !important;
-
+            font-size: 16px !important;
             box-sizing: border-box !important;
         }
 
-
         .bookstreet-register-page .register-input:focus {
-
             border-color: #198754 !important;
-
-            box-shadow:
-                0 0 0 3px rgba(25, 135, 84, 0.12) !important;
+            box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.12) !important;
         }
 
-
-        /* ================================================
-           CREATE ACCOUNT BUTTON
-        ================================================= */
-
         .bookstreet-register-page .register-button {
-
             width: 100% !important;
             height: 50px !important;
-
             margin-top: 3px !important;
-
             border: none !important;
-
             border-radius: 8px !important;
-
             background: #198754 !important;
-
             color: white !important;
-
             font-size: 14px !important;
-
             font-weight: 600 !important;
-
             cursor: pointer !important;
         }
 
-
         .bookstreet-register-page .register-button:hover {
-
             background: #157347 !important;
         }
 
-
-        /* ================================================
-           MESSAGE
-        ================================================= */
-
         .bookstreet-register-page #message {
-
             width: 100% !important;
-
             margin-top: 15px !important;
-
             text-align: center !important;
         }
 
-
-        /* ================================================
-           LOGIN LINK
-        ================================================= */
-
         .bookstreet-register-page .register-login {
-
             margin-top: 22px !important;
             padding-top: 20px !important;
-
             border-top: 1px solid #e5e7eb !important;
-
             text-align: center !important;
-
             font-size: 13px !important;
-
             color: #6b7280 !important;
         }
 
-
         .bookstreet-register-page .register-login a {
-
             color: #4f46e5 !important;
-
             font-weight: 600 !important;
-
             text-decoration: none !important;
         }
 
-
-        /* ================================================
-           MOBILE
-        ================================================= */
-
         @media (max-width: 600px) {
-
             .bookstreet-register-page .register-navbar {
-
                 padding: 0 15px !important;
             }
-
-
             .bookstreet-register-page .register-main {
-
                 padding: 25px 15px !important;
             }
-
-
             .bookstreet-register-page .register-card {
-
                 padding: 30px 22px !important;
-
                 max-width: 100% !important;
             }
-
-
             .bookstreet-register-page .register-title {
-
                 font-size: 24px !important;
             }
         }
-
     </style>
-
 </head>
-
 
 <body class="bookstreet-register-page">
 
-
-    <!-- =====================================================
-         NAVBAR
-    ====================================================== -->
-
-    <nav class="register-navbar">
-
+    <nav class="register-navbar" aria-label="Primary">
         <div class="register-navbar-inner">
-
-            <a
-                href="/"
-                class="register-brand">
-
-                📚 BookStreet
-
-            </a>
-
-
-            <a
-                href="/"
-                class="register-home">
-
-                ← Home
-
-            </a>
-
+            <a href="/" class="register-brand">📚 BookStreet</a>
+            <a href="/" class="register-home">← Home</a>
         </div>
-
     </nav>
 
-
-
-    <!-- =====================================================
-         REGISTER AREA
-    ====================================================== -->
-
     <main class="register-main">
-
-
         <div class="register-card">
 
-
-            <!-- ICON -->
-
-            <div class="register-icon">
-
-                📚
-
-            </div>
-
-
-            <!-- TITLE -->
-
-            <h1 class="register-title">
-
-                Create Your Account
-
-            </h1>
-
-
-            <p class="register-subtitle">
-
-                Join BookStreet and start buying or selling books.
-
-            </p>
-
-
-
-            <!-- =================================================
-                 REGISTER FORM
-            ================================================== -->
+            <div class="register-icon" aria-hidden="true">📚</div>
+            <h1 class="register-title">Create Your Account</h1>
+            <p class="register-subtitle">Join BookStreet and start buying or selling books.</p>
 
             <form id="registerForm">
 
-
-                <!-- NAME -->
-
-                <div class="register-form-group">
-
-                    <label
-                        for="name"
-                        class="register-label">
-
-                        Full Name
-
+                <div class="register-form-group field">
+                    <label for="name" class="register-label">
+                        Full Name <span aria-hidden="true">*</span>
                     </label>
-
-
                     <input
                         type="text"
                         id="name"
+                        name="name"
                         class="register-input"
                         placeholder="Enter your name"
+                        autocomplete="name"
+                        enterkeyhint="next"
+                        data-error="name-error"
                         required>
-
+                    <div id="name-error" class="error-msg">
+                        <span role="img" aria-label="Error">❌</span> Please enter your full name.
+                    </div>
                 </div>
 
-
-
-                <!-- EMAIL -->
-
-                <div class="register-form-group">
-
-                    <label
-                        for="email"
-                        class="register-label">
-
-                        Email Address
-
+                <div class="register-form-group field">
+                    <label for="email" class="register-label">
+                        Email Address <span aria-hidden="true">*</span>
                     </label>
-
-
+                    <span id="reg-email-hint" class="field-hint">Format: you@example.com</span>
                     <input
                         type="email"
                         id="email"
+                        name="email"
                         class="register-input"
                         placeholder="Enter your email"
+                        autocomplete="username"
+                        autocorrect="off"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        enterkeyhint="next"
+                        aria-describedby="reg-email-hint"
+                        data-error="reg-email-error"
                         required>
-
+                    <div id="reg-email-error" class="error-msg">
+                        <span role="img" aria-label="Error">❌</span> Enter a valid email address.
+                    </div>
                 </div>
 
-
-
-                <!-- PHONE -->
-
-                <div class="register-form-group">
-
-                    <label
-                        for="phone"
-                        class="register-label">
-
-                        Phone Number
-
+                <div class="register-form-group field">
+                    <label for="phone" class="register-label">
+                        Phone Number <span aria-hidden="true">*</span>
                     </label>
-
-
+                    <span id="phone-hint" class="field-hint">7 to 15 digits (shared with buyers/sellers after login).</span>
                     <input
                         type="tel"
                         id="phone"
+                        name="phone"
                         class="register-input"
                         placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        inputmode="tel"
+                        pattern="[0-9+\-\s()]{7,20}"
+                        enterkeyhint="next"
+                        aria-describedby="phone-hint"
+                        data-error="phone-error"
                         required>
-
+                    <div id="phone-error" class="error-msg">
+                        <span role="img" aria-label="Error">❌</span> Enter a valid phone number (7 to 15 digits).
+                    </div>
                 </div>
 
-
-
-                <!-- PASSWORD -->
-
-                <div class="register-form-group">
-
-                    <label
-                        for="password"
-                        class="register-label">
-
-                        Password
-
-                    </label>
-
-
+                <div class="register-form-group field">
+                    <div class="password-field-header">
+                        <label for="password" class="register-label mb-0">
+                            Password <span aria-hidden="true">*</span>
+                        </label>
+                        <button
+                            type="button"
+                            class="password-toggle-btn"
+                            data-toggle-password="password"
+                            aria-pressed="false"
+                            aria-label="Show password">
+                            Show
+                        </button>
+                    </div>
+                    <span id="reg-password-hint" class="field-hint">At least 6 characters.</span>
                     <input
                         type="password"
                         id="password"
+                        name="password"
                         class="register-input"
                         placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="6"
+                        enterkeyhint="done"
+                        aria-describedby="reg-password-hint"
+                        data-error="reg-password-error"
                         required>
-
+                    <div id="reg-password-error" class="error-msg">
+                        <span role="img" aria-label="Error">❌</span> Password must be at least 6 characters.
+                    </div>
                 </div>
 
-
-
-                <!-- BUTTON -->
-
-                <button
-                    type="submit"
-                    class="register-button">
-
+                <button type="submit" id="registerBtn" class="register-button">
                     📝 Create Account
-
                 </button>
-
-
             </form>
-
-
-
-            <!-- MESSAGE -->
 
             <div id="message"></div>
 
-
-
-            <!-- LOGIN -->
-
             <div class="register-login">
-
                 Already have an account?
-
-                <a href="/login-page">
-
-                    Login
-
-                </a>
-
+                <a href="/login-page">Login</a>
             </div>
 
-
         </div>
-
     </main>
 
-
-
-    <!-- =====================================================
-         JAVASCRIPT
-    ====================================================== -->
-
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
     <script>
+        document.getElementById("registerForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
 
-        document
-            .getElementById("registerForm")
-            .addEventListener("submit", async function(e) {
+            const submitBtn = document.getElementById("registerBtn");
+            const message = document.getElementById("message");
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const password = document.getElementById("password").value;
 
-                e.preventDefault();
+            submitBtn.disabled = true;
 
+            try {
+                const response = await window.bookStreetFetch("/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, email, phone, password })
+                });
 
-                const name =
-                    document.getElementById("name").value.trim();
+                const result = await response.json();
 
-
-                const email =
-                    document.getElementById("email").value.trim();
-
-
-                const phone =
-                    document.getElementById("phone").value.trim();
-
-
-                const password =
-                    document.getElementById("password").value;
-
-
-                const message =
-                    document.getElementById("message");
-
-
-                try {
-
-                    const response = await fetch(
-                        "/register",
-                        {
-                            method: "POST",
-
-                            headers: {
-                                "Content-Type": "application/json"
-                            },
-
-                            body: JSON.stringify({
-
-                                name: name,
-                                email: email,
-                                phone: phone,
-                                password: password
-
-                            })
-                        }
-                    );
-
-
-                    const result =
-                        await response.json();
-
-
-                    if (result.success) {
-
-                        message.innerHTML = `
-                            <div class="alert alert-success">
-                                ✅ Registration Successful!
-                                Redirecting to login...
-                            </div>
-                        `;
-
-
-                        setTimeout(function() {
-
-                            window.location.href =
-                                "/login-page";
-
-                        }, 1000);
-
-
-                    } else {
-
-                        message.innerHTML = `
-                            <div class="alert alert-danger">
-                                ❌ ${result.message}
-                            </div>
-                        `;
-
-                    }
-
-
-                } catch (error) {
-
-                    console.error(error);
-
-
-                    message.innerHTML = `
-                        <div class="alert alert-danger">
-                            Something went wrong.
-                            Please try again.
-                        </div>
-                    `;
-
+                if (result.success) {
+                    window.showBookStreetStatus(message, true, "Registration Successful! Redirecting to login...");
+                    setTimeout(function () {
+                        window.location.href = "/login-page";
+                    }, 900);
+                } else {
+                    window.showBookStreetStatus(message, false, result.message);
+                    submitBtn.disabled = false;
                 }
-
-            });
-
+            } catch (error) {
+                console.error(error);
+                window.showBookStreetStatus(message, false, "Something went wrong. Please try again.");
+                submitBtn.disabled = false;
+            }
+        });
     </script>
 
-
 </body>
-
 </html>
